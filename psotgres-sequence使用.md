@@ -30,6 +30,21 @@ Also as pointed out by @epic_fil in the comments you can grant permissions to al
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO www;
 https://stackoverflow.com/questions/9325017/error-permission-denied-for-sequence-cities-id-seq-using-postgres
 ```
+postgres 基本语法
+
+用户是postgres
+```
+[msusr@localhost ~]$ sudo su postgres
+[sudo] password for msusr: 
+bash-4.2$ plsql -d insurance
+bash: plsql: command not found
+bash-4.2$ psql -d insurance
+could not change directory to "/home/msusr": Permission denied
+psql (9.5.21)
+Type "help" for help.
+insurance=# SELECT nextval('html_seq');
+```
+
 
 
 
