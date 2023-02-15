@@ -11,3 +11,9 @@ select VERSION(),@@sql_mode;
 
 springboot在配置数据源的时候，动态指定sql_mode 
 spring.datasource.jdbc-url=jdbc:mysql://10.1.1.1:3314/db?**sessionVariables=sql_mode=NO_ENGINE_SUBSTITUTION&useSSL=false&**useUnicode=true&characterEncoding=utf-8
+
+
+相关代码
+com.mysql.jdbc.ConnectionImpl private void setSessionVariables()
+throws SQLException
+todo  需要花时间研究下 jdbc加载源码
