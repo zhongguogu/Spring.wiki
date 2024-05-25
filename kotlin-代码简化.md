@@ -20,3 +20,29 @@ val result = regNumRegexLists.asSequence()
     ?.find(lines[0])?.groupValues?.get(1)
     ?.also { log.info { "d71a0baa | find reg_num = $it" } }
 `
+
+
+
+***
+```
+  var result: String? = null
+         for (candidate in candidates) {
+             result = regNumRegexLists.asSequence()
+                 .firstOrNull { it.matches(candidate) }
+                 ?.find(candidate)?.groupValues?.get(1)
+                 ?.also { log.info { "d71a0baa | find reg_num = $it" } }
+             if (!result.isNullOrEmpty()) {
+                 break
+             }
+         }
+```
+#变换后
+```
+   val result = candidates.asSequence()
+    .mapNotNull { candidate ->
+        regNumRegexLists.asSequence()
+            .firstOrNull { it.matches(candidate) }
+            ?.find(candidate)?.groupValues?.get(1)
+            ?.also { log.info { "d71a0baa | find reg_num = $it" } }
+```
+`
