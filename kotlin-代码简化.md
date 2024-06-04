@@ -46,3 +46,32 @@ val result = regNumRegexLists.asSequence()
             ?.also { log.info { "d71a0baa | find reg_num = $it" } }
 ```
 `
+```
+      //find matched draft basis regulation which match draftBasisRegexes in originalText and return the first group value
+        var draftBasisText = ""
+        originalText.lines().forEachIndexed {lineIdx,line ->
+            draftBasisRegexes.forEachIndexed { index,draftBasisRegex ->
+                val matchResult = draftBasisRegex.find(line)
+                if (matchResult != null) {
+                    draftBasisText = matchResult.groupValues[1]
+                    log.info { "4f4380f5 | extract draft basis regulation: $draftBasisText from $line" }
+                    return@forEachIndexed // 类似于 break，跳出当前迭代
+                }
+            }
+            if(draftBasisText.isNotEmpty()) return@forEachIndexed
+        }
+
+
+```
+优化后
+```
+ val draftBasisText = originalText.lines().asSequence()
+    .mapNotNull { line -> draftBasisRegexes.firstNotNullOfOrNull { it.find(line)?.groupValues?.get(1) } }
+    .firstOrNull() ?: return emptyList()
+
+log.info { "4f4380f5 | extract draft basis regulation: $draftBasisText from $originalText" }
+```
+
+
+
+
