@@ -73,29 +73,32 @@ log.info { "4f4380f5 | extract draft basis regulation: $draftBasisText from $ori
 这段代码通过正则表达式匹配从文本中提取信息，使用 asSequence() 是为了提高性能。让我们详细分析一下这段代码的每一部分，并解释它的作用：
 
 kotlin
-复制代码
 originalText.lines().asSequence()
     .mapNotNull { line -> 
         draftBasisRegexes.firstNotNullOfOrNull { it.find(line)?.groupValues?.get(1) } 
     }
     .firstOrNull() ?: return emptyList()
-代码解释
-##originalText.lines():
+
+# 代码解释
+
+## originalText.lines():
 
 将 originalText 按行分割成一个 List<String>，其中每个元素代表原始文本的一行。
-##asSequence():
+## asSequence():
 
 将 List<String> 转换为 Sequence<String>，以便后续操作采用懒计算方式进行。懒计算只有在需要最终结果时才会执行，避免了中间结果的创建和内存开销。
-mapNotNull { line -> ... }:
+## mapNotNull { line -> ... }:
 
 对每一行 (line) 进行操作，并将结果应用于每一行。
 使用 mapNotNull 的原因是，如果操作结果为 null，该行会被过滤掉，不会包含在结果序列中。
-draftBasisRegexes.firstNotNullOfOrNull { it.find(line)?.groupValues?.get(1) }:
+
+## draftBasisRegexes.firstNotNullOfOrNull { it.find(line)?.groupValues?.get(1) }:
 
 对每一行 line，尝试在 draftBasisRegexes 中找到第一个匹配的正则表达式，并提取匹配组中的第一个值（即 groupValues[1]）。
 draftBasisRegexes 是一个包含多个正则表达式的集合。
 firstNotNullOfOrNull 会遍历 draftBasisRegexes，并返回第一个非 null 的匹配结果，如果没有匹配到则返回 null。
-firstOrNull():
+
+## firstOrNull():
 
 获取序列中的第一个非 null 的值。如果整个序列中没有非 null 的值，则返回 null。
 ?: return emptyList():
