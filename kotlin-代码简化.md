@@ -80,10 +80,10 @@ originalText.lines().asSequence()
     }
     .firstOrNull() ?: return emptyList()
 代码解释
-originalText.lines():
+##originalText.lines():
 
 将 originalText 按行分割成一个 List<String>，其中每个元素代表原始文本的一行。
-asSequence():
+##asSequence():
 
 将 List<String> 转换为 Sequence<String>，以便后续操作采用懒计算方式进行。懒计算只有在需要最终结果时才会执行，避免了中间结果的创建和内存开销。
 mapNotNull { line -> ... }:
